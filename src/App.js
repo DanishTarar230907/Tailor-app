@@ -1,24 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import TailorDashboard from "./pages/TailorDashboard";
+import CustomerPage from "./pages/CustomerPages ";
+import Measurements from "./pages/Measurements";
+import DressRequest from "./pages/DressRequest";
+import NavBar from "./components/NavBar";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <NavBar />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/tailor" element={<TailorDashboard />} />
+        <Route path="/customer" element={<CustomerPage />} />
+        <Route path="/measurements" element={<Measurements />} />
+        <Route path="/dress-request" element={<DressRequest />} />
+      </Routes>
+    </Router>
   );
 }
 
